@@ -46,7 +46,7 @@
             throw "MSI-handtekening is niet geldig: $($signature.Status). Installatie afgebroken."
         }
 
-        Write-Host '[4/5] MplusKASSA installeren (BackgroundWorker uit)...' -ForegroundColor Cyan
+        Write-Host '[4/5] MplusKASSA installeren...' -ForegroundColor Cyan
         $args = '/i "{0}" INSTALL_BW_ACTION=0 /qn /norestart /L*v "{1}"' -f $msi, $log
         $process = Start-Process -FilePath 'msiexec.exe' -ArgumentList $args -Wait -PassThru
         if ($process.ExitCode -notin @(0, 3010)) {
