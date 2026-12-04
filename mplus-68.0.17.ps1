@@ -1,6 +1,6 @@
 # STN InstallTools - MplusKASSA 68.0.17
 # Start Windows PowerShell 5.1 (or PowerShell 7) as administrator.
-# Installer is downloaded from the MplusKASSA supplier. BackgroundWorker is enabled.
+# Installer is downloaded from the MplusKASSA supplier. BackgroundWorker is skipped.
 & {
     $ErrorActionPreference = 'Stop'
     $ProgressPreference = 'SilentlyContinue'
@@ -46,8 +46,8 @@
             throw "MSI-handtekening is niet geldig: $($signature.Status). Installatie afgebroken."
         }
 
-        Write-Host '[4/5] MplusKASSA installeren (BackgroundWorker aan)...' -ForegroundColor Cyan
-        $args = '/i "{0}" INSTALL_BW_ACTION=1 /qn /norestart /L*v "{1}"' -f $msi, $log
+        Write-Host '[4/5] MplusKASSA installeren (BackgroundWorker uit)...' -ForegroundColor Cyan
+        $args = '/i "{0}" INSTALL_BW_ACTION=0 /qn /norestart /L*v "{1}"' -f $msi, $log
         $process = Start-Process -FilePath 'msiexec.exe' -ArgumentList $args -Wait -PassThru
         if ($process.ExitCode -notin @(0, 3010)) {
             throw "MSI-installatie mislukt (exitcode $($process.ExitCode)). Log: $log"
